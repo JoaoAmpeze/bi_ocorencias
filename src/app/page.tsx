@@ -28,14 +28,13 @@ import { format, parse } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 import type { Ocorrencia } from '@/lib/types';
-import { ocorrencias, rawDeliveryData } from '@/lib/delivery-data';
+import { ocorrencias } from '@/lib/delivery-data';
 import { DataTable } from '@/components/dashboard/data-table';
 import { columns } from '@/components/dashboard/data-table-columns';
 import KpiCards from '@/components/dashboard/kpi-cards';
 import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-chart';
 import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
 import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
-import AiAnalyzer from '@/components/dashboard/ai-analyzer';
 
 export default function DashboardPage() {
   const [date, setDate] = useState<DateRange | undefined>();
@@ -71,14 +70,14 @@ export default function DashboardPage() {
   }, [date, ocorrenciaType, client]);
 
   const handleExport = () => {
-    const csvHeader = Object.keys(ocorrencias[0]).join(',') + '\\n';
+    const csvHeader = Object.keys(ocorrencias[0]).join(',') + '\n';
     const csvRows = filteredData
       .map((row) =>
         Object.values(row)
           .map((value) => `"${String(value).replace(/"/g, '""')}"`)
           .join(',')
       )
-      .join('\\n');
+      .join('\n');
 
     const csvContent = csvHeader + csvRows;
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -108,12 +107,12 @@ export default function DashboardPage() {
       
       <div className="space-y-4">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Card>
+            <Card className="lg:col-span-4">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Filtros</CardTitle>
                     <Filter className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="grid md:grid-cols-3 gap-4">
                     <Popover>
                     <PopoverTrigger asChild>
                         <Button
@@ -175,8 +174,6 @@ export default function DashboardPage() {
                     </Select>
                 </CardContent>
             </Card>
-
-            <AiAnalyzer rawData={rawDeliveryData} />
         </div>
 
         <KpiCards data={filteredData} />
