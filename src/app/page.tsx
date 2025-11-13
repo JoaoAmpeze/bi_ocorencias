@@ -24,6 +24,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
 import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck, Package } from 'lucide-react';
 import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear, endOfMonth } from 'date-fns';
 import Image from 'next/image';
@@ -211,6 +212,8 @@ export default function DashboardPage() {
                     </CardContent>
                 </Card>
             </div>
+            
+            <Separator className="bg-white/10" />
 
             <KpiCards data={filteredData} />
             
@@ -255,6 +258,8 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
             </div>
+            
+            <Separator className="bg-white/10" />
 
             <Card className="bg-transparent border-border">
               <CardHeader>
