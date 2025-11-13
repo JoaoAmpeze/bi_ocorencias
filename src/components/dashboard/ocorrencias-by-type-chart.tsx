@@ -30,23 +30,23 @@ const chartConfig = {
   },
   FALTA: {
     label: "Falta",
-    color: "hsl(var(--chart-1))",
+    color: "hsl(var(--chart-2))",
   },
   "DEVOLUÇÃO": {
     label: "Devolução",
-    color: "hsl(var(--chart-2))",
+    color: "hsl(var(--chart-3))",
   },
   AVARIA: {
     label: "Avaria",
-    color: "hsl(var(--chart-3))",
+    color: "hsl(var(--chart-4))",
   },
   SOBRA: {
     label: "Sobra",
-    color: "hsl(var(--chart-4))",
+    color: "hsl(var(--chart-5))",
   },
   REPALETIZAÇÃO: {
     label: "Repaletização",
-    color: "hsl(var(--chart-5))",
+    color: "hsl(var(--accent))",
   },
   Outro: {
     label: "Outro",
@@ -72,10 +72,10 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
   }, [chartData])
 
   return (
-    <Card className="flex flex-col h-full">
+    <Card className="flex flex-col h-full bg-transparent border-border">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Ocorrências por Tipo</CardTitle>
-        <CardDescription>Distribuição das ocorrências por tipo de problema.</CardDescription>
+        <CardTitle className="text-white">Ocorrências por Tipo</CardTitle>
+        <CardDescription className="text-white/70">Distribuição das ocorrências por tipo de problema.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -100,10 +100,10 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 font-medium leading-none">
+        <div className="flex items-center gap-2 font-medium leading-none text-white">
           Total de {totalValue} ocorrências
         </div>
-        <div className="flex items-center gap-2 leading-none text-muted-foreground">
+        <div className="flex items-center gap-2 leading-none text-white/70">
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             {chartData.map((item) => (
               <div key={item.name} className="flex items-center gap-1.5">

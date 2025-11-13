@@ -37,7 +37,7 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
   const chartConfig = {
     occurrences: {
       label: "Ocorrências",
-      color: "hsl(var(--primary))",
+      color: "hsl(var(--chart-1))",
     },
   }
 
@@ -55,7 +55,7 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
         data={chartData}
         margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
       >
-        <CartesianGrid vertical={false} />
+        <CartesianGrid vertical={false} stroke="hsl(var(--border) / 0.5)" />
         <XAxis
           dataKey="date"
           tickLine={false}
@@ -63,8 +63,9 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
           tickMargin={8}
           tickFormatter={(value) => value.split('/')[0]}
           interval="preserveStartEnd"
+          tick={{ fill: 'hsl(var(--foreground))', fontSize: 12 }}
         />
-         <YAxis />
+         <YAxis tick={{ fill: 'hsl(var(--foreground))', fontSize: 12 }} />
         <Tooltip content={<ChartTooltipContent />} />
         <defs>
           <linearGradient id="fillOccurrences" x1="0" y1="0" x2="0" y2="1">
