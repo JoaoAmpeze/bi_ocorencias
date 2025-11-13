@@ -3,7 +3,6 @@
 import * as React from "react"
 import { Pie, PieChart } from "recharts"
 import type { Ocorrencia } from "@/lib/types"
-import { TrendingUp } from "lucide-react"
 
 import {
   Card,
