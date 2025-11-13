@@ -1,13 +1,24 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart, Sector } from "recharts"
+import { Pie, PieChart } from "recharts"
 import type { Ocorrencia } from "@/lib/types"
+import { TrendingUp } from "lucide-react"
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartConfig,
 } from "@/components/ui/chart"
 
 interface OcorrenciasByTypeChartProps {
@@ -38,7 +49,11 @@ const chartConfig = {
     label: "Repaletização",
     color: "hsl(var(--chart-5))",
   },
-} satisfies React.ComponentProps<typeof ChartContainer>["config"]
+  Outro: {
+    label: "Outro",
+    color: "hsl(var(--muted))",
+  }
+} satisfies ChartConfig
 
 export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartProps) {
   const occurrencesByType = data.reduce((acc, item) => {
@@ -50,50 +65,61 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
   const chartData = Object.entries(occurrencesByType).map(([name, value]) => ({
     name,
     value,
-    fill: chartConfig[name as keyof typeof chartConfig]?.color || "hsl(var(--muted))",
-  }));
+    fill: chartConfig[name as keyof typeof chartConfig]?.color || chartConfig.Outro.color,
+  })).sort((a, b) => b.value - a.value);
 
-  const total = React.useMemo(() => chartData.reduce((acc, curr) => acc + curr.value, 0), [chartData]);
+  const totalValue = React.useMemo(() => {
+    return chartData.reduce((acc, curr) => acc + curr.value, 0)
+  }, [chartData])
 
   return (
-    <ChartContainer
-      config={chartConfig}
-      className="mx-auto aspect-square max-h-[350px]"
-    >
-      <PieChart>
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent hideLabel />}
-        />
-        <Pie
-          data={chartData}
-          dataKey="value"
-          nameKey="name"
-          innerRadius="60%"
-          strokeWidth={5}
-          activeIndex={0}
-          activeShape={({ outerRadius = 0, ...props }) => (
-            <g>
-              <Sector {...props} outerRadius={outerRadius + 10} />
-              <Sector
-                {...props}
-                outerRadius={outerRadius + 20}
-                innerRadius={outerRadius + 12}
-              />
-            </g>
-          )}
+    <Card className="flex flex-col h-full">
+      <CardHeader className="items-center pb-0">
+        <CardTitle>Ocorrências por Tipo</CardTitle>
+        <CardDescription>Distribuição das ocorrências por tipo de problema.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1 pb-0">
+        <ChartContainer
+          config={chartConfig}
+          className="mx-auto aspect-square max-h-[300px]"
         >
-        </Pie>
-         <text
-          x="50%"
-          y="50%"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          className="fill-foreground text-3xl font-bold"
-        >
-          {total.toLocaleString()}
-        </text>
-      </PieChart>
-    </ChartContainer>
+          <PieChart>
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              innerRadius="60%"
+              strokeWidth={5}
+            >
+              
+            </Pie>
+          </PieChart>
+        </ChartContainer>
+      </CardContent>
+      <CardFooter className="flex-col gap-2 text-sm">
+        <div className="flex items-center gap-2 font-medium leading-none">
+          Total de {totalValue} ocorrências
+        </div>
+        <div className="flex items-center gap-2 leading-none text-muted-foreground">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {chartData.map((item) => (
+              <div key={item.name} className="flex items-center gap-1.5">
+                <div
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{
+                    backgroundColor: item.fill,
+                  }}
+                />
+                <span>{item.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </CardFooter>
+    </Card>
   )
 }

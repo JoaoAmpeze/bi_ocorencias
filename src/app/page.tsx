@@ -23,9 +23,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { CalendarIcon, Download, Filter, AreaChart, BarChart, PieChartIcon } from 'lucide-react';
-import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, subDays } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { CalendarIcon, Download, Filter, AreaChart, BarChart } from 'lucide-react';
+import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear } from 'date-fns';
 
 import type { Ocorrencia } from '@/lib/types';
 import { ocorrencias } from '@/lib/delivery-data';
@@ -197,17 +196,9 @@ export default function DashboardPage() {
               <OcorrenciasTrendChart data={filteredData} />
             </CardContent>
           </Card>
-          <Card className="col-span-12 lg:col-span-3">
-            <CardHeader>
-              <CardTitle className="flex items-center"><PieChartIcon className="mr-2"/>Ocorrências por Tipo</CardTitle>
-              <CardDescription>
-                Distribuição das ocorrências por tipo de problema.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <OcorrenciasByTypeChart data={filteredData} />
-            </CardContent>
-          </Card>
+          <div className="col-span-12 lg:col-span-3">
+            <OcorrenciasByTypeChart data={filteredData} />
+          </div>
         </div>
 
         <div className="grid gap-4 grid-cols-1">
