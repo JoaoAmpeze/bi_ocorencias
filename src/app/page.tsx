@@ -24,7 +24,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck } from 'lucide-react';
+import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck, Package } from 'lucide-react';
 import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear, endOfMonth } from 'date-fns';
 import Image from 'next/image';
 
@@ -36,6 +36,7 @@ import KpiCards from '@/components/dashboard/kpi-cards';
 import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-chart';
 import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
 import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
+import OcorrenciasByProductChart from '@/components/dashboard/ocorrencias-by-product-chart';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarInset } from '@/components/ui/sidebar';
 
 export default function DashboardPage() {
@@ -247,7 +248,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 grid-cols-1">
+            <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
               <Card className="bg-transparent border-border">
                 <CardHeader>
                   <CardTitle className="flex items-center text-white"><BarChart className="mr-2"/>Top 10 Destinos com Ocorrências</CardTitle>
@@ -257,6 +258,17 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <OcorrenciasByDestinationChart data={filteredData} />
+                </CardContent>
+              </Card>
+               <Card className="bg-transparent border-border">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-white"><Package className="mr-2"/>Top 10 Produtos com Ocorrências</CardTitle>
+                  <CardDescription className="text-white/70">
+                    Produtos com maior número de ocorrências.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <OcorrenciasByProductChart data={filteredData} />
                 </CardContent>
               </Card>
             </div>
