@@ -24,7 +24,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { CalendarIcon, Download, Filter, AreaChart, BarChart, PieChartIcon } from 'lucide-react';
-import { format, parse } from 'date-fns';
+import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 import type { Ocorrencia } from '@/lib/types';
@@ -135,15 +135,22 @@ export default function DashboardPage() {
                         )}
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                        initialFocus
-                        mode="range"
-                        defaultMonth={date?.from}
-                        selected={date}
-                        onSelect={setDate}
-                        numberOfMonths={2}
-                        />
+                    <PopoverContent className="flex w-auto flex-col space-y-2 p-2" align="start">
+                        <div className="flex space-x-1">
+                          <Button variant="outline" size="sm" onClick={() => setDate({ from: startOfWeek(new Date()), to: endOfWeek(new Date()) })}>Esta Semana</Button>
+                          <Button variant="outline" size="sm" onClick={() => setDate({ from: startOfMonth(new Date()), to: endOfMonth(new Date()) })}>Este Mês</Button>
+                          <Button variant="outline" size="sm" onClick={() => setDate({ from: startOfYear(new Date()), to: endOfYear(new Date()) })}>Este Ano</Button>
+                        </div>
+                        <div className="rounded-md border">
+                          <Calendar
+                            initialFocus
+                            mode="range"
+                            defaultMonth={date?.from}
+                            selected={date}
+                            onSelect={setDate}
+                            numberOfMonths={2}
+                          />
+                        </div>
                     </PopoverContent>
                     </Popover>
 
