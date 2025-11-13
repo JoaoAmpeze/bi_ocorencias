@@ -37,7 +37,7 @@ import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-c
 import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
 import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
 import OcorrenciasByProductChart from '@/components/dashboard/ocorrencias-by-product-chart';
-import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarInset } from '@/components/ui/sidebar';
+
 
 export default function DashboardPage() {
   const [date, setDate] = useState<DateRange | undefined>();
@@ -102,34 +102,28 @@ export default function DashboardPage() {
   };
   
   return (
-    <SidebarProvider>
-      <Sidebar>
-          <SidebarHeader>
-              <div className="flex items-center gap-2">
-                <div className="bg-blue-200/80 p-1.5 rounded-lg">
-                  <Truck className="text-white" />
-                </div>
-                <h1 className="text-xl font-semibold">PERFORMANCE FATURAMENTO</h1>
+    <div className="min-h-screen w-full flex flex-col bg-background">
+      <header className="bg-card/50 backdrop-blur-sm p-4 border-b border-border sticky top-0 z-10">
+        <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="bg-blue-200/80 p-2 rounded-lg">
+                <Truck className="text-white" />
               </div>
-          </SidebarHeader>
-          <SidebarContent>
-              <SidebarMenu>
-                  <SidebarMenuItem>
-                      <SidebarMenuButton isActive>
-                          <LayoutDashboard />
-                          Dashboard
-                      </SidebarMenuButton>
-                  </SidebarMenuItem>
-              </SidebarMenu>
-          </SidebarContent>
-          <SidebarFooter>
-            <div className="text-xs text-center text-white/70">
-              <p>Atualização</p>
-              <p>{lastUpdate}</p>
+              <h1 className="text-2xl font-bold text-white">PERFORMANCE FATURAMENTO</h1>
             </div>
-          </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
+            <div className="flex items-center gap-2">
+               <div className="text-xs text-right text-white/70">
+                <p>Última Atualização</p>
+                <p className="font-semibold">{lastUpdate}</p>
+              </div>
+              <Button onClick={handleExport} variant="secondary">
+                <Download className="mr-2 h-4 w-4" />
+                Exportar CSV
+              </Button>
+            </div>
+        </div>
+      </header>
+      <main className="flex-1 relative">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/images/truck.png"
@@ -140,17 +134,6 @@ export default function DashboardPage() {
           />
         </div>
         <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 relative">
-          <div className="flex items-center justify-between space-y-2">
-            <h2 className="text-3xl font-bold tracking-tight text-white">Dashboard de Ocorrências</h2>
-            <div className="flex items-center space-x-2">
-              <SidebarTrigger />
-              <Button onClick={handleExport} variant="secondary">
-                <Download className="mr-2 h-4 w-4" />
-                Exportar CSV
-              </Button>
-            </div>
-          </div>
-          
           <div className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card className="lg:col-span-4 bg-transparent border-border">
@@ -286,7 +269,7 @@ export default function DashboardPage() {
             </Card>
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </main>
+    </div>
   );
 }
