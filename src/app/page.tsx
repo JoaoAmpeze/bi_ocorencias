@@ -1,3 +1,237 @@
-export default function Home() {
-  return <></>;
+"use client";
+
+import { useState, useMemo } from 'react';
+import type { DateRange } from 'react-day-picker';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { CalendarIcon, Download, Filter, AreaChart, BarChart, PieChartIcon } from 'lucide-react';
+import { format, parse } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+
+import type { Ocorrencia } from '@/lib/types';
+import { ocorrencias, rawDeliveryData } from '@/lib/delivery-data';
+import { DataTable } from '@/components/dashboard/data-table';
+import { columns } from '@/components/dashboard/data-table-columns';
+import KpiCards from '@/components/dashboard/kpi-cards';
+import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-chart';
+import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
+import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
+import AiAnalyzer from '@/components/dashboard/ai-analyzer';
+
+export default function DashboardPage() {
+  const [date, setDate] = useState<DateRange | undefined>();
+  const [ocorrenciaType, setOcorrenciaType] = useState<string>('all');
+  const [client, setClient] = useState<string>('all');
+
+  const uniqueClients = useMemo(() => {
+    const clients = new Set(ocorrencias.map((item) => item.CLIENTE_NOME));
+    return ['all', ...Array.from(clients)];
+  }, []);
+
+  const uniqueTypes = useMemo(() => {
+    const types = new Set(ocorrencias.map((item) => item.TIPO));
+    return ['all', ...Array.from(types)];
+  }, []);
+
+  const filteredData = useMemo(() => {
+    return ocorrencias.filter((item) => {
+      const itemDate = parse(item.DATA_OCORRENCIA, 'dd/MM/yyyy', new Date());
+
+      const dateFilter =
+        !date ||
+        !date.from ||
+        (itemDate >= date.from && (!date.to || itemDate <= date.to));
+
+      const typeFilter =
+        ocorrenciaType === 'all' || item.TIPO === ocorrenciaType;
+
+      const clientFilter = client === 'all' || item.CLIENTE_NOME === client;
+
+      return dateFilter && typeFilter && clientFilter;
+    });
+  }, [date, ocorrenciaType, client]);
+
+  const handleExport = () => {
+    const csvHeader = Object.keys(ocorrencias[0]).join(',') + '\\n';
+    const csvRows = filteredData
+      .map((row) =>
+        Object.values(row)
+          .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+          .join(',')
+      )
+      .join('\\n');
+
+    const csvContent = csvHeader + csvRows;
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    if (link.href) {
+      URL.revokeObjectURL(link.href);
+    }
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'ocorrencias_export.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+  
+  return (
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+      <div className="flex items-center justify-between space-y-2">
+        <h2 className="text-3xl font-bold tracking-tight">Data Insights Dashboard</h2>
+        <div className="flex items-center space-x-2">
+          <Button onClick={handleExport}>
+            <Download className="mr-2 h-4 w-4" />
+            Exportar CSV
+          </Button>
+        </div>
+      </div>
+      
+      <div className="space-y-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Filtros</CardTitle>
+                    <Filter className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <Popover>
+                    <PopoverTrigger asChild>
+                        <Button
+                        id="date"
+                        variant={"outline"}
+                        className="w-full justify-start text-left font-normal"
+                        >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {date?.from ? (
+                            date.to ? (
+                            <>
+                                {format(date.from, "LLL dd, y")} -{" "}
+                                {format(date.to, "LLL dd, y")}
+                            </>
+                            ) : (
+                            format(date.from, "LLL dd, y")
+                            )
+                        ) : (
+                            <span>Selecione o período</span>
+                        )}
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                        initialFocus
+                        mode="range"
+                        defaultMonth={date?.from}
+                        selected={date}
+                        onSelect={setDate}
+                        numberOfMonths={2}
+                        />
+                    </PopoverContent>
+                    </Popover>
+
+                    <Select value={ocorrenciaType} onValueChange={setOcorrenciaType}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Tipo de ocorrência" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {uniqueTypes.map((type) => (
+                        <SelectItem key={type} value={type}>
+                            {type === 'all' ? 'Todos os Tipos' : type}
+                        </SelectItem>
+                        ))}
+                    </SelectContent>
+                    </Select>
+
+                    <Select value={client} onValueChange={setClient}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Selecione um cliente" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {uniqueClients.map((c) => (
+                        <SelectItem key={c} value={c}>
+                            {c === 'all' ? 'Todos os Clientes' : c}
+                        </SelectItem>
+                        ))}
+                    </SelectContent>
+                    </Select>
+                </CardContent>
+            </Card>
+
+            <AiAnalyzer rawData={rawDeliveryData} />
+        </div>
+
+        <KpiCards data={filteredData} />
+        
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+          <Card className="col-span-12 lg:col-span-4">
+            <CardHeader>
+              <CardTitle className="flex items-center"><AreaChart className="mr-2"/>Ocorrências por Mês</CardTitle>
+              <CardDescription>
+                Tendência de ocorrências de entregas ao longo do tempo.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pl-2">
+              <OcorrenciasTrendChart data={filteredData} />
+            </CardContent>
+          </Card>
+          <Card className="col-span-12 lg:col-span-3">
+            <CardHeader>
+              <CardTitle className="flex items-center"><PieChartIcon className="mr-2"/>Ocorrências por Tipo</CardTitle>
+              <CardDescription>
+                Distribuição das ocorrências por tipo de problema.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <OcorrenciasByTypeChart data={filteredData} />
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 grid-cols-1">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center"><BarChart className="mr-2"/>Top 10 Destinos com Ocorrências</CardTitle>
+              <CardDescription>
+                Cidades de destino com maior número de ocorrências.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <OcorrenciasByDestinationChart data={filteredData} />
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Detalhes das Ocorrências</CardTitle>
+            <CardDescription>
+              Explore os dados detalhados de cada ocorrência de entrega.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DataTable columns={columns} data={filteredData} />
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
 }

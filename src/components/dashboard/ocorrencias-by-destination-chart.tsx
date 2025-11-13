@@ -1,0 +1,56 @@
+"use client"
+
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
+import type { Ocorrencia } from "@/lib/types"
+
+interface OcorrenciasByDestinationChartProps {
+  data: Ocorrencia[];
+}
+
+export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDestinationChartProps) {
+  const occurrencesByDestination = data.reduce((acc: { [key: string]: number }, item) => {
+    const destination = item.DESTINO_DESCRI.split(' / ')[0].trim();
+    acc[destination] = (acc[destination] || 0) + 1;
+    return acc;
+  }, {});
+
+  const chartData = Object.entries(occurrencesByDestination)
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 10);
+
+  const chartConfig = {
+    value: {
+      label: "Ocorrências",
+      color: "hsl(var(--primary))",
+    },
+  }
+
+  return (
+    <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+      <BarChart
+        data={chartData}
+        layout="vertical"
+        margin={{ left: 20, right: 20 }}
+      >
+        <CartesianGrid horizontal={false} />
+        <YAxis
+          dataKey="name"
+          type="category"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={10}
+          width={120}
+          className="text-xs"
+        />
+        <XAxis dataKey="value" type="number" hide />
+        <Tooltip cursor={false} content={<ChartTooltipContent />} />
+        <Bar dataKey="value" fill="var(--color-value)" radius={4} />
+      </BarChart>
+    </ChartContainer>
+  )
+}
