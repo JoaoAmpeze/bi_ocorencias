@@ -181,7 +181,7 @@ export default function DashboardPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
           <Card className="col-span-12 lg:col-span-4">
             <CardHeader>
-              <CardTitle className="flex items-center"><AreaChart className="mr-2"/>Ocorrências por Mês</CardTitle>
+              <CardTitle className="flex items-center"><AreaChart className="mr-2"/>Ocorrências por Dia</CardTitle>
               <CardDescription>
                 Tendência de ocorrências de entregas ao longo do tempo.
               </CardDescription>

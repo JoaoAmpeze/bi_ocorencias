@@ -1,39 +1,37 @@
 "use client"
 
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
 import type { Ocorrencia } from "@/lib/types"
-import { parse, format } from "date-fns"
+import { parse, format, compareAsc } from "date-fns"
 
 interface OcorrenciasTrendChartProps {
   data: Ocorrencia[];
 }
 
 export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartProps) {
-  const occurrencesByMonth = data.reduce((acc: { [key: string]: number }, item) => {
+  const occurrencesByDay = data.reduce((acc: { [key: string]: number }, item) => {
     try {
       const date = parse(item.DATA_OCORRENCIA, 'dd/MM/yyyy', new Date());
-      const month = format(date, 'MMM/yy');
-      acc[month] = (acc[month] || 0) + 1;
+      const day = format(date, 'dd/MM/yy');
+      acc[day] = (acc[day] || 0) + 1;
     } catch (e) {
       console.error("Invalid date format:", item.DATA_OCORRENCIA);
     }
     return acc;
   }, {});
 
-  const chartData = Object.keys(occurrencesByMonth).map(month => ({
-    month,
-    occurrences: occurrencesByMonth[month],
+  const chartData = Object.keys(occurrencesByDay).map(day => ({
+    date: day,
+    occurrences: occurrencesByDay[day],
   })).sort((a,b) => {
-      const [aMonth, aYear] = a.month.split('/');
-      const [bMonth, bYear] = b.month.split('/');
-      const dateA = new Date(`01 ${aMonth} 20${aYear}`);
-      const dateB = new Date(`01 ${bMonth} 20${bYear}`);
-      return dateA.getTime() - dateB.getTime();
+      const dateA = parse(a.date, 'dd/MM/yy', new Date());
+      const dateB = parse(b.date, 'dd/MM/yy', new Date());
+      return compareAsc(dateA, dateB);
   });
 
   const chartConfig = {
@@ -43,24 +41,47 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
     },
   }
 
+  if (chartData.length <= 1) {
+    return (
+      <div className="flex items-center justify-center min-h-[300px] w-full text-muted-foreground">
+        Dados insuficientes para exibir a tendência.
+      </div>
+    );
+  }
+
   return (
     <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
-      <LineChart
+      <AreaChart
         data={chartData}
         margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
       >
         <CartesianGrid vertical={false} />
         <XAxis
-          dataKey="month"
+          dataKey="date"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => value}
+          tickFormatter={(value) => value.split('/')[0]}
+          interval="preserveStartEnd"
         />
          <YAxis />
         <Tooltip content={<ChartTooltipContent />} />
-        <Line type="monotone" dataKey="occurrences" stroke="var(--color-occurrences)" strokeWidth={2} dot={false} />
-      </LineChart>
+        <defs>
+          <linearGradient id="fillOccurrences" x1="0" y1="0" x2="0" y2="1">
+            <stop
+              offset="5%"
+              stopColor="var(--color-occurrences)"
+              stopOpacity={0.8}
+            />
+            <stop
+              offset="95%"
+              stopColor="var(--color-occurrences)"
+              stopOpacity={0.1}
+            />
+          </linearGradient>
+        </defs>
+        <Area type="monotone" dataKey="occurrences" stroke="var(--color-occurrences)" strokeWidth={2} fill="url(#fillOccurrences)" />
+      </AreaChart>
     </ChartContainer>
   )
 }
