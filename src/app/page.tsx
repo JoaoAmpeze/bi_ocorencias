@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
 import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck, Package } from 'lucide-react';
-import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear, endOfMonth } from 'date-fns';
+import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear, endOfMonth, startOfDay } from 'date-fns';
 import Image from 'next/image';
 
 import type { Ocorrencia } from '@/lib/types';
@@ -48,6 +48,19 @@ export default function DashboardPage() {
 
   useEffect(() => {
     setLastUpdate(new Date().toLocaleString('pt-BR'));
+  }, []);
+
+  const availableDates = useMemo(() => {
+    const dates = new Set<number>();
+    ocorrencias.forEach((item) => {
+      try {
+        const itemDate = parse(item.DATA_OCORRENCIA, 'dd/MM/yyyy', new Date());
+        dates.add(startOfDay(itemDate).getTime());
+      } catch (e) {
+        // Ignore invalid dates
+      }
+    });
+    return dates;
   }, []);
 
   const uniqueClients = useMemo(() => {
@@ -179,6 +192,7 @@ export default function DashboardPage() {
                                 selected={date}
                                 onSelect={setDate}
                                 numberOfMonths={2}
+                                disabled={(day) => !availableDates.has(startOfDay(day).getTime())}
                               />
                             </div>
                         </PopoverContent>
@@ -278,3 +292,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
