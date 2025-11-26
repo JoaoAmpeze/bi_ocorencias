@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, LabelList } from "recharts"
 import {
   ChartContainer,
   ChartTooltipContent,
@@ -35,7 +35,7 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
       <BarChart
         data={chartData}
         layout="vertical"
-        margin={{ left: 20, right: 20 }}
+        margin={{ left: 20, right: 40 }}
       >
         <CartesianGrid horizontal={false} stroke="hsl(var(--border) / 0.5)" />
         <YAxis
@@ -49,7 +49,15 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
         />
         <XAxis dataKey="value" type="number" hide />
         <Tooltip cursor={false} content={<ChartTooltipContent />} />
-        <Bar dataKey="value" fill="var(--color-value)" radius={4} />
+        <Bar dataKey="value" fill="var(--color-value)" radius={4}>
+            <LabelList
+                dataKey="value"
+                position="right"
+                offset={8}
+                className="fill-foreground"
+                fontSize={12}
+            />
+        </Bar>
       </BarChart>
     </ChartContainer>
   )
