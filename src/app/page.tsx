@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
 import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck, Package } from 'lucide-react';
-import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfYear, endOfMonth, startOfDay } from 'date-fns';
+import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay } from 'date-fns';
 import Image from 'next/image';
 
 import type { Ocorrencia } from '@/lib/types';
@@ -292,5 +292,7 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
 
     
