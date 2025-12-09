@@ -25,7 +25,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
-import { CalendarIcon, Download, Filter, AreaChart, BarChart, Package, Truck } from 'lucide-react';
+import { CalendarIcon, Download, Filter, AreaChart, BarChart, Package, Truck, Wand2 } from 'lucide-react';
 import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay } from 'date-fns';
 
 import type { Ocorrencia } from '@/lib/types';
@@ -37,6 +37,7 @@ import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-c
 import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
 import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
 import OcorrenciasByProductChart from '@/components/dashboard/ocorrencias-by-product-chart';
+import AiAnalyzer from '@/components/dashboard/ai-analyzer';
 
 export default function DashboardPage() {
   const [date, setDate] = useState<DateRange | undefined>();
@@ -48,17 +49,26 @@ export default function DashboardPage() {
     setLastUpdate(new Date().toLocaleString('pt-BR'));
   }, []);
 
-  const availableDates = useMemo(() => {
+  const { minDate, maxDate, availableDates } = useMemo(() => {
     const dates = new Set<number>();
+    let min: Date | null = null;
+    let max: Date | null = null;
+
     ocorrencias.forEach((item) => {
       try {
         const itemDate = parse(item.DATA_OCORRENCIA, 'dd/MM/yyyy', new Date());
         dates.add(startOfDay(itemDate).getTime());
+        if (!min || itemDate < min) {
+          min = itemDate;
+        }
+        if (!max || itemDate > max) {
+          max = itemDate;
+        }
       } catch (e) {
         // Ignore invalid dates
       }
     });
-    return dates;
+    return { minDate: min, maxDate: max, availableDates: dates };
   }, []);
 
   const uniqueClients = useMemo(() => {
@@ -181,6 +191,8 @@ export default function DashboardPage() {
                                 selected={date}
                                 onSelect={setDate}
                                 numberOfMonths={2}
+                                fromDate={minDate ?? undefined}
+                                toDate={maxDate ?? undefined}
                                 disabled={(day) => !availableDates.has(startOfDay(day).getTime())}
                               />
                             </div>
@@ -219,6 +231,8 @@ export default function DashboardPage() {
             <Separator />
 
             <KpiCards data={filteredData} />
+
+            <AiAnalyzer data={filteredData} />
             
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
               <Card className="col-span-12 lg:col-span-4">

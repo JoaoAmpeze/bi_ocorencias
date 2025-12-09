@@ -1,4 +1,4 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/detect-delivery-root-causes.ts';
+import './flows/detect-delivery-root-causes.ts';
