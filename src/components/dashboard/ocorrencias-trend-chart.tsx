@@ -1,6 +1,6 @@
 "use client"
 
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip, LabelList } from "recharts"
 import {
   ChartContainer,
   ChartTooltip,
@@ -53,7 +53,7 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
     <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
       <AreaChart
         data={chartData}
-        margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+        margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
       >
         <CartesianGrid vertical={false} />
         <XAxis
@@ -80,7 +80,9 @@ export default function OcorrenciasTrendChart({ data }: OcorrenciasTrendChartPro
             />
           </linearGradient>
         </defs>
-        <Area type="monotone" dataKey="occurrences" stroke="var(--color-occurrences)" strokeWidth={2} fill="url(#fillOccurrences)" />
+        <Area type="monotone" dataKey="occurrences" stroke="var(--color-occurrences)" strokeWidth={2} fill="url(#fillOccurrences)">
+          <LabelList dataKey="occurrences" position="top" offset={10} className="fill-foreground" fontSize={12} />
+        </Area>
       </AreaChart>
     </ChartContainer>
   )
