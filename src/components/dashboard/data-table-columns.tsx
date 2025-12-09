@@ -13,7 +13,6 @@ export const columns: ColumnDef<Ocorrencia>[] = [
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          className="text-white hover:bg-secondary hover:text-white"
         >
           ID
           <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -28,7 +27,6 @@ export const columns: ColumnDef<Ocorrencia>[] = [
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          className="text-white hover:bg-secondary hover:text-white"
         >
           Tipo
           <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -43,7 +41,6 @@ export const columns: ColumnDef<Ocorrencia>[] = [
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          className="text-white hover:bg-secondary hover:text-white"
         >
           Data
           <ArrowUpDown className="ml-2 h-4 w-4" />

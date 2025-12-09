@@ -72,10 +72,10 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
   }, [chartData])
 
   return (
-    <Card className="flex flex-col h-full bg-transparent border-border">
+    <Card className="flex flex-col h-full">
       <CardHeader className="items-center pb-0">
-        <CardTitle className="text-white">Ocorrências por Tipo</CardTitle>
-        <CardDescription className="text-white/70">Distribuição das ocorrências por tipo de problema.</CardDescription>
+        <CardTitle>Ocorrências por Tipo</CardTitle>
+        <CardDescription>Distribuição das ocorrências por tipo de problema.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -100,10 +100,10 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 font-medium leading-none text-white">
+        <div className="flex items-center justify-center gap-1 font-medium leading-none">
           Total de {totalValue} ocorrências
         </div>
-        <div className="flex items-center gap-2 leading-none text-white/70">
+        <div className="flex items-center gap-2 leading-none text-muted-foreground">
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             {chartData.map((item) => (
               <div key={item.name} className="flex items-center gap-1.5">

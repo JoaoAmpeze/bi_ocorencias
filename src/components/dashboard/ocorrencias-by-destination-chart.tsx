@@ -37,7 +37,7 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
         layout="vertical"
         margin={{ left: 20, right: 40 }}
       >
-        <CartesianGrid horizontal={false} stroke="hsl(var(--border) / 0.5)" />
+        <CartesianGrid horizontal={false} />
         <YAxis
           dataKey="name"
           type="category"
@@ -45,7 +45,7 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
           axisLine={false}
           tickMargin={10}
           width={120}
-          tick={{ fill: 'hsl(var(--foreground))', fontSize: 12 }}
+          tick={{ fontSize: 12 }}
         />
         <XAxis dataKey="value" type="number" hide />
         <Tooltip cursor={false} content={<ChartTooltipContent />} />

@@ -20,16 +20,16 @@ export default function KpiCards({ data }: KpiCardsProps) {
   const totalDevolucoes = data.filter(item => item.TIPO === 'DEVOLUÇÃO').length;
 
   const CardItem = ({ title, value, icon: Icon, description }: { title: string, value: number, icon: React.ElementType, description: string }) => (
-    <Card className="bg-transparent border-border">
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-white">
+        <CardTitle className="text-sm font-medium">
           {title}
         </CardTitle>
-        <Icon className="h-4 w-4 text-white/70" />
+        <Icon className="h-4 w-4 text-muted-foreground" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold text-white">{value}</div>
-        <p className="text-xs text-white/70">
+        <div className="text-2xl font-bold">{value}</div>
+        <p className="text-xs text-muted-foreground">
           {description}
         </p>
       </CardContent>

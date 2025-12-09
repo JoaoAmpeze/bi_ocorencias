@@ -25,9 +25,8 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
-import { CalendarIcon, Download, Filter, AreaChart, BarChart, LayoutDashboard, Truck, Package } from 'lucide-react';
+import { CalendarIcon, Download, Filter, AreaChart, BarChart, Package, Truck } from 'lucide-react';
 import { format, parse, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay } from 'date-fns';
-import Image from 'next/image';
 
 import type { Ocorrencia } from '@/lib/types';
 import { ocorrencias } from '@/lib/delivery-data';
@@ -38,7 +37,6 @@ import OcorrenciasByTypeChart from '@/components/dashboard/ocorrencias-by-type-c
 import OcorrenciasTrendChart from '@/components/dashboard/ocorrencias-trend-chart';
 import OcorrenciasByDestinationChart from '@/components/dashboard/ocorrencias-by-destination-chart';
 import OcorrenciasByProductChart from '@/components/dashboard/ocorrencias-by-product-chart';
-
 
 export default function DashboardPage() {
   const [date, setDate] = useState<DateRange | undefined>();
@@ -117,16 +115,16 @@ export default function DashboardPage() {
   
   return (
     <div className="min-h-screen w-full flex flex-col bg-background">
-      <header className="bg-card/50 backdrop-blur-sm p-4 border-b border-border sticky top-0 z-10">
+      <header className="bg-card p-4 border-b sticky top-0 z-10">
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="bg-blue-200/80 p-2 rounded-lg">
-                <Truck className="text-white" />
+              <div className="bg-primary p-2 rounded-lg">
+                <Truck className="text-primary-foreground" />
               </div>
-              <h1 className="text-2xl font-bold text-white">PERFORMANCE FATURAMENTO</h1>
+              <h1 className="text-2xl font-bold text-foreground">PERFORMANCE FATURAMENTO</h1>
             </div>
             <div className="flex items-center gap-2">
-               <div className="text-xs text-right text-white/70">
+               <div className="text-xs text-right text-muted-foreground">
                 <p>Última Atualização</p>
                 <p className="font-semibold">{lastUpdate}</p>
               </div>
@@ -137,30 +135,21 @@ export default function DashboardPage() {
             </div>
         </div>
       </header>
-      <main className="flex-1 relative">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/truck.png"
-            alt="Truck"
-            fill
-            className="object-cover object-right-bottom opacity-20"
-            data-ai-hint="truck logistics"
-          />
-        </div>
-        <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 relative">
+      <main className="flex-1">
+        <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
           <div className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <Card className="lg:col-span-4 bg-transparent border-border">
+                <Card className="lg:col-span-4">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-white">Filtros</CardTitle>
-                        <Filter className="h-4 w-4 text-white/70" />
+                        <CardTitle className="text-sm font-medium">Filtros</CardTitle>
+                        <Filter className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent className="grid md:grid-cols-3 gap-4">
                         <Popover>
                         <PopoverTrigger asChild>
                             <Button
                             id="date"
-                            variant={"secondary"}
+                            variant={"outline"}
                             className="w-full justify-start text-left font-normal"
                             >
                             <CalendarIcon className="mr-2 h-4 w-4" />
@@ -199,7 +188,7 @@ export default function DashboardPage() {
                         </Popover>
 
                         <Select value={ocorrenciaType} onValueChange={setOcorrenciaType}>
-                        <SelectTrigger className="bg-secondary border-none">
+                        <SelectTrigger>
                             <SelectValue placeholder="Tipo de ocorrência" />
                         </SelectTrigger>
                         <SelectContent>
@@ -212,7 +201,7 @@ export default function DashboardPage() {
                         </Select>
 
                         <Select value={client} onValueChange={setClient}>
-                        <SelectTrigger className="bg-secondary border-none">
+                        <SelectTrigger>
                             <SelectValue placeholder="Selecione um cliente" />
                         </SelectTrigger>
                         <SelectContent>
@@ -227,15 +216,15 @@ export default function DashboardPage() {
                 </Card>
             </div>
             
-            <Separator className="bg-white/10" />
+            <Separator />
 
             <KpiCards data={filteredData} />
             
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-              <Card className="col-span-12 lg:col-span-4 bg-transparent border-border">
+              <Card className="col-span-12 lg:col-span-4">
                 <CardHeader>
-                  <CardTitle className="flex items-center text-white"><AreaChart className="mr-2"/>Ocorrências por Dia</CardTitle>
-                  <CardDescription className="text-white/70">
+                  <CardTitle className="flex items-center"><AreaChart className="mr-2"/>Ocorrências por Dia</CardTitle>
+                  <CardDescription>
                     Tendência de ocorrências de entregas ao longo do tempo.
                   </CardDescription>
                 </CardHeader>
@@ -249,10 +238,10 @@ export default function DashboardPage() {
             </div>
 
             <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
-              <Card className="bg-transparent border-border">
+              <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center text-white"><BarChart className="mr-2"/>Top 10 Destinos com Ocorrências</CardTitle>
-                  <CardDescription className="text-white/70">
+                  <CardTitle className="flex items-center"><BarChart className="mr-2"/>Top 10 Destinos com Ocorrências</CardTitle>
+                  <CardDescription>
                     Cidades de destino com maior número de ocorrências.
                   </CardDescription>
                 </CardHeader>
@@ -260,10 +249,10 @@ export default function DashboardPage() {
                   <OcorrenciasByDestinationChart data={filteredData} />
                 </CardContent>
               </Card>
-               <Card className="bg-transparent border-border">
+               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center text-white"><Package className="mr-2"/>Top 10 Produtos com Ocorrências</CardTitle>
-                  <CardDescription className="text-white/70">
+                  <CardTitle className="flex items-center"><Package className="mr-2"/>Top 10 Produtos com Ocorrências</CardTitle>
+                  <CardDescription>
                     Produtos com maior número de ocorrências.
                   </CardDescription>
                 </CardHeader>
@@ -273,12 +262,12 @@ export default function DashboardPage() {
               </Card>
             </div>
             
-            <Separator className="bg-white/10" />
+            <Separator />
 
-            <Card className="bg-transparent border-border">
+            <Card>
               <CardHeader>
-                <CardTitle className="text-white">Detalhes das Ocorrências</CardTitle>
-                <CardDescription className="text-white/70">
+                <CardTitle>Detalhes das Ocorrências</CardTitle>
+                <CardDescription>
                   Explore os dados detalhados de cada ocorrência de entrega.
                 </CardDescription>
               </CardHeader>
@@ -292,7 +281,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
-
-    

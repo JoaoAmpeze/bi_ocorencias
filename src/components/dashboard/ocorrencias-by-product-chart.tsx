@@ -37,7 +37,7 @@ export default function OcorrenciasByProductChart({ data }: OcorrenciasByProduct
         layout="vertical"
         margin={{ left: 20, right: 40, top: 5, bottom: 5 }}
       >
-        <CartesianGrid horizontal={false} stroke="hsl(var(--border) / 0.5)" />
+        <CartesianGrid horizontal={false} />
         <YAxis
           dataKey="name"
           type="category"
@@ -45,7 +45,7 @@ export default function OcorrenciasByProductChart({ data }: OcorrenciasByProduct
           axisLine={false}
           tickMargin={10}
           width={250}
-          tick={{ fill: 'hsl(var(--foreground))', fontSize: 12 }}
+          tick={{ fontSize: 12 }}
         />
         <XAxis dataKey="value" type="number" hide />
         <Tooltip cursor={false} content={<ChartTooltipContent />} />
