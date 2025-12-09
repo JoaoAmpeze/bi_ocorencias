@@ -88,7 +88,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
       <CardContent className="flex-1 flex items-center pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square w-full max-w-[300px]"
+          className="mx-auto aspect-square w-full max-w-[400px]"
         >
           <PieChart>
             <ChartTooltip
@@ -104,7 +104,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
             >
                 <LabelList
                     dataKey="value"
-                    className="fill-white font-bold"
+                    className="fill-foreground font-bold"
                     stroke="none"
                     fontSize={12}
                     formatter={(value: number) => {
