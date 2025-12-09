@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart, Cell } from "recharts"
+import { Pie, PieChart, Cell, LabelList } from "recharts"
 import type { Ocorrencia } from "@/lib/types"
 
 import {
@@ -30,15 +30,15 @@ export const chartConfig = {
   },
   FALTA: {
     label: "Falta",
-    color: "hsl(45, 70%, 80%)", // Pastel Yellow
+    color: "hsl(210, 70%, 80%)", // Pastel Blue
   },
   "DEVOLUÇÃO": {
     label: "Devolução",
-    color: "hsl(210, 70%, 80%)", // Pastel Blue
+    color: "hsl(0, 70%, 80%)", // Pastel Red
   },
   AVARIA: {
     label: "Avaria",
-    color: "hsl(0, 70%, 80%)", // Pastel Red
+    color: "hsl(45, 70%, 80%)", // Pastel Yellow
   },
   SOBRA: {
     label: "Sobra",
@@ -65,15 +65,15 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
     return acc;
   }, {} as Record<string, number>);
 
+  const totalValue = React.useMemo(() => {
+    return data.length
+  }, [data])
+
   const chartData = Object.entries(occurrencesByType).map(([name, value]) => ({
     name,
     value,
     fill: chartConfig[name as keyof typeof chartConfig]?.color || chartConfig.Outro.color,
   })).sort((a, b) => b.value - a.value);
-
-  const totalValue = React.useMemo(() => {
-    return chartData.reduce((acc, curr) => acc + curr.value, 0)
-  }, [chartData])
 
   return (
     <Card className="flex flex-col h-full">
@@ -84,7 +84,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
       <CardContent className="flex-1 flex items-center pb-0">
         <ChartContainer
           config={chartConfig}
-          className="w-full aspect-square"
+          className="mx-auto aspect-square w-full"
         >
           <PieChart>
             <ChartTooltip
@@ -98,6 +98,16 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
               innerRadius="60%"
               strokeWidth={5}
             >
+                <LabelList
+                    dataKey="value"
+                    className="fill-foreground"
+                    stroke="none"
+                    fontSize={12}
+                    formatter={(value: number) => {
+                        if (totalValue === 0) return "0.00%";
+                        return `${((value / totalValue) * 100).toFixed(2)}%`
+                    }}
+                />
               {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.fill} />
               ))}
