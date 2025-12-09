@@ -31,11 +31,11 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
   }
 
   return (
-    <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+    <ChartContainer config={chartConfig} className="min-h-[350px] w-full">
       <BarChart
         data={chartData}
         layout="vertical"
-        margin={{ left: 20, right: 40 }}
+        margin={{ left: 30, right: 40, top: 5, bottom: 5 }}
       >
         <CartesianGrid horizontal={false} />
         <YAxis
