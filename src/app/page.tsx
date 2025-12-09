@@ -130,7 +130,7 @@ export default function DashboardPage() {
               <div className="bg-primary p-2 rounded-lg">
                 <Truck className="text-primary-foreground" />
               </div>
-              <h1 className="text-2xl font-bold text-foreground">PERFORMANCE FATURAMENTO</h1>
+              <h1 className="text-2xl font-bold text-foreground">Análise de ocorrências</h1>
             </div>
             <div className="flex items-center gap-2">
                <div className="text-xs text-right text-muted-foreground">
