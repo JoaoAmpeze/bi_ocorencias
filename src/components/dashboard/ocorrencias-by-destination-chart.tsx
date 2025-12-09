@@ -31,7 +31,7 @@ export default function OcorrenciasByDestinationChart({ data }: OcorrenciasByDes
   }
 
   return (
-    <ChartContainer config={chartConfig} className="min-h-[350px] w-full">
+    <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
       <BarChart
         data={chartData}
         layout="vertical"

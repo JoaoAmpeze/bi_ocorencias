@@ -30,15 +30,15 @@ export const chartConfig = {
   },
   FALTA: {
     label: "Falta",
-    color: "hsl(210, 70%, 80%)", // Pastel Blue
+    color: "hsl(0, 70%, 80%)", // Pastel Red
   },
   "DEVOLUÇÃO": {
     label: "Devolução",
-    color: "hsl(0, 70%, 80%)", // Pastel Red
+    color: "hsl(45, 70%, 80%)", // Pastel Yellow
   },
   AVARIA: {
     label: "Avaria",
-    color: "hsl(45, 70%, 80%)", // Pastel Yellow
+    color: "hsl(210, 70%, 80%)", // Pastel Blue
   },
   SOBRA: {
     label: "Sobra",
@@ -61,7 +61,11 @@ export const chartConfig = {
 export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartProps) {
   const occurrencesByType = data.reduce((acc, item) => {
     const type = item.TIPO || "Outro";
-    acc[type] = (acc[type] || 0) + 1;
+    if (type in chartConfig) {
+      acc[type] = (acc[type] || 0) + 1;
+    } else {
+      acc["Outro"] = (acc["Outro"] || 0) + 1;
+    }
     return acc;
   }, {} as Record<string, number>);
 
@@ -84,7 +88,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
       <CardContent className="flex-1 flex items-center pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square w-full"
+          className="mx-auto aspect-square max-h-[300px]"
         >
           <PieChart>
             <ChartTooltip
@@ -100,7 +104,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
             >
                 <LabelList
                     dataKey="value"
-                    className="fill-primary font-bold"
+                    className="fill-white font-bold"
                     stroke="none"
                     fontSize={12}
                     formatter={(value: number) => {
