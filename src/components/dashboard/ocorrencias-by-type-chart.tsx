@@ -88,7 +88,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
       <CardContent className="flex-1 flex items-center pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
+          className="mx-auto aspect-square w-full max-w-[300px]"
         >
           <PieChart>
             <ChartTooltip
