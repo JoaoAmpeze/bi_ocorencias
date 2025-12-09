@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart } from "recharts"
+import { Pie, PieChart, Cell } from "recharts"
 import type { Ocorrencia } from "@/lib/types"
 
 import {
@@ -24,33 +24,37 @@ interface OcorrenciasByTypeChartProps {
   data: Ocorrencia[];
 }
 
-const chartConfig = {
+export const chartConfig = {
   value: {
     label: "Ocorrências",
   },
   FALTA: {
     label: "Falta",
-    color: "hsl(var(--chart-2))",
+    color: "hsl(45, 70%, 80%)", // Pastel Yellow
   },
   "DEVOLUÇÃO": {
     label: "Devolução",
-    color: "hsl(var(--chart-3))",
+    color: "hsl(210, 70%, 80%)", // Pastel Blue
   },
   AVARIA: {
     label: "Avaria",
-    color: "hsl(var(--chart-4))",
+    color: "hsl(0, 70%, 80%)", // Pastel Red
   },
   SOBRA: {
     label: "Sobra",
-    color: "hsl(var(--chart-5))",
+    color: "hsl(140, 70%, 80%)", // Pastel Green
   },
   REPALETIZAÇÃO: {
     label: "Repaletização",
-    color: "hsl(var(--accent))",
+    color: "hsl(300, 70%, 80%)", // Pastel Purple
   },
   Outro: {
     label: "Outro",
-    color: "hsl(var(--muted))",
+    color: "hsl(0, 0%, 80%)", // Pastel Gray
+  },
+  Total: {
+    label: "Total de Ocorrências",
+    color: "hsl(220, 5%, 65%)", // Muted Gray
   }
 } satisfies ChartConfig
 
@@ -94,7 +98,9 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
               innerRadius="60%"
               strokeWidth={5}
             >
-              
+              {chartData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.fill} />
+              ))}
             </Pie>
           </PieChart>
         </ChartContainer>
