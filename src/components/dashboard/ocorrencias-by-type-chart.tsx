@@ -100,7 +100,7 @@ export default function OcorrenciasByTypeChart({ data }: OcorrenciasByTypeChartP
             >
                 <LabelList
                     dataKey="value"
-                    className="fill-foreground"
+                    className="fill-primary font-bold"
                     stroke="none"
                     fontSize={12}
                     formatter={(value: number) => {
